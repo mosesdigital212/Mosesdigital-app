@@ -4,14 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MosesDigital Profit Calculator</title>
+<meta name="description" content="Free business profit calculator from NOVARIS GLOBAL PARTNERS. Calculate sales revenue, expenses, net profit and profit margin.">
+<meta name="theme-color" content="#123b5d">
+<title>Business Profit Calculator | NOVARIS GLOBAL PARTNERS</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f2f5f8;
   margin: 0;
   padding: 20px;
+  color: #263746;
 }
+
 .container {
   max-width: 480px;
   margin: 20px auto;
@@ -20,9 +29,38 @@ body {
   border-radius: 12px;
   box-shadow: 0 2px 12px #0001;
 }
-h1 { color: #14532d; text-align: center; }
-p { color: #555; text-align: center; }
-label { display: block; margin-top: 15px; font-weight: bold; }
+
+.brand {
+  text-align: center;
+  color: #123b5d;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  color: #98752e;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+h1 {
+  color: #123b5d;
+  text-align: center;
+}
+
+p {
+  color: #555;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
 input {
   width: 100%;
   box-sizing: border-box;
@@ -32,47 +70,85 @@ input {
   border-radius: 6px;
   font-size: 16px;
 }
+
 button {
   width: 100%;
   padding: 14px;
   margin-top: 18px;
   border: none;
   border-radius: 6px;
-  background: #166534;
+  background: #123b5d;
   color: white;
   font-size: 16px;
+  cursor: pointer;
 }
-.reset { background: #555; }
+
+button:hover {
+  background: #21658e;
+}
+
+.reset {
+  background: #555;
+}
+
 .result {
   margin-top: 20px;
   padding: 16px;
-  background: #ecfdf5;
+  background: #eef5f9;
+  border-left: 4px solid #c4a45b;
   border-radius: 8px;
   display: none;
 }
-.result h2 { color: #14532d; }
-footer { text-align: center; margin-top: 25px; color: #777; }
+
+.result h2 {
+  color: #123b5d;
+  text-align: center;
+}
+
+.result p {
+  color: #263746;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #777;
+  font-size: 13px;
+}
+
+footer a {
+  color: #12659a;
+  text-decoration: none;
+}
 </style>
 </head>
-<body>
-<div class="container">
-<h1>Profit Calculator</h1>
-<p>Calculate your business profit and profit margin.</p>
 
-<label>Total Sales Revenue (KSh)</label>
+<body>
+
+<div class="container">
+
+<div class="brand">NOVARIS GLOBAL PARTNERS</div>
+<div class="tagline">Trade • Expertise • Digital Solutions</div>
+
+<h1>Business Profit Calculator</h1>
+
+<p>Calculate your business profit, expenses and profit margin.</p>
+
+<label for="revenue">Total Sales Revenue (KSh)</label>
 <input type="number" id="revenue" min="0" step="0.01" placeholder="Enter sales revenue">
 
-<label>Cost of Goods (KSh)</label>
+<label for="goods">Cost of Goods (KSh)</label>
 <input type="number" id="goods" min="0" step="0.01" placeholder="Enter cost of goods">
 
-<label>Transport Costs (KSh)</label>
+<label for="transport">Transport Costs (KSh)</label>
 <input type="number" id="transport" min="0" step="0.01" placeholder="Enter transport costs">
 
-<label>Other Expenses (KSh)</label>
+<label for="other">Other Expenses (KSh)</label>
 <input type="number" id="other" min="0" step="0.01" placeholder="Enter other expenses">
 
-<button onclick="calculate()">Calculate Profit</button>
-<button class="reset" onclick="resetCalc()">Reset</button>
+<button type="button" onclick="calculate()">Calculate Profit</button>
+
+<button type="button" class="reset" onclick="resetCalc()">Reset</button>
 
 <div class="result" id="result" aria-live="polite">
 <h2 id="status"></h2>
@@ -81,15 +157,24 @@ footer { text-align: center; margin-top: 25px; color: #777; }
 <p id="margin"></p>
 </div>
 
-<footer>MosesDigital | Free Business Tools</footer>
+<footer>
+<p>NOVARIS GLOBAL PARTNERS</p>
+<p>Free Business Tools</p>
+<p><a href="index.html">Return to Homepage</a></p>
+<p>© 2026 NOVARIS GLOBAL PARTNERS</p>
+</footer>
+
 </div>
 
 <script>
 function calculate() {
   const ids = ['revenue', 'goods', 'transport', 'other'];
+
   const values = ids.map(id => {
     const input = document.getElementById(id);
+
     if (input.value.trim() === '') return NaN;
+
     return Number(input.value);
   });
 
@@ -99,6 +184,7 @@ function calculate() {
   }
 
   const [revenue, goods, transport, other] = values;
+
   const expenses = goods + transport + other;
   const profit = revenue - expenses;
   const margin = revenue > 0 ? (profit / revenue) * 100 : null;
@@ -107,15 +193,25 @@ function calculate() {
     profit >= 0 ? 'Your Business Profit' : 'Your Business Loss';
 
   document.getElementById('expenses').textContent =
-    'Total Expenses: KSh ' + expenses.toLocaleString('en-KE');
+    'Total Expenses: KSh ' +
+    expenses.toLocaleString('en-KE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
 
   document.getElementById('profit').textContent =
     (profit >= 0 ? 'Net Profit: ' : 'Net Loss: ') +
-    'KSh ' + Math.abs(profit).toLocaleString('en-KE');
+    'KSh ' +
+    Math.abs(profit).toLocaleString('en-KE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
 
   document.getElementById('margin').textContent =
     'Profit Margin: ' +
-    (margin === null ? 'Not available (no sales)' : margin.toFixed(2) + '%');
+    (margin === null
+      ? 'Not available (no sales)'
+      : margin.toFixed(2) + '%');
 
   document.getElementById('result').style.display = 'block';
 }
@@ -124,8 +220,10 @@ function resetCalc() {
   ['revenue', 'goods', 'transport', 'other'].forEach(id => {
     document.getElementById(id).value = '';
   });
+
   document.getElementById('result').style.display = 'none';
 }
 </script>
+
 </body>
 </html>
